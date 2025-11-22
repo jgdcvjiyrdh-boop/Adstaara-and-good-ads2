@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advertisements | Premium Ads Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: #fff;
+            padding: 3rem 0;
+            text-align: center;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar button:hover {
+            background: #2575fc;
+        }
+        
+        /* Filters Section */
+        .filters {
+            background-color: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .filter-options {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+        }
+        
+        .filter-group label {
+            margin-right: 10px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .filter-group select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        /* Ads Grid */
+        .ads-section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+        
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .ad-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .ad-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ad-image {
+            height: 180px;
+            width: 100%;
+            background-color: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ad-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .ad-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .ad-content {
+            padding: 20px;
+        }
+        
+        .ad-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .ad-description {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .ad-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #95a5a6;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .ad-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .ad-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        .btn-secondary:hover {
+            background: #dfe6e9;
+        }
+        
+        /* Featured Ads Section */
+        .featured-ads {
+            background-color: white;
+            padding: 3rem 0;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .featured-ad {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .featured-ad:hover {
+            transform: translateY(-5px);
+        }
+        
+        .featured-image {
+            width: 120px;
+            background-color: #f1f3f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-size: 2rem;
+        }
+        
+        .featured-content {
+            padding: 15px;
+            flex: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #6a11cb;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #34495e;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-group {
+                margin-bottom: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .featured-ad {
+                flex-direction: column;
+            }
+            
+            .featured-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>📢</i>
+                    <span>AdSpace</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#" class="active">Ads</a></li>
+                        <li><a href="#">Sell</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find What You're Looking For</h1>
+            <p>Browse through thousands of ads for products, services, jobs, and more in one convenient place.</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, services, jobs...">
+                <button>Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters">
+        <div class="container">
+            <div class="filter-options">
+                <div class="filter-group">
+                    <label for="category">Category:</label>
+                    <select id="category">
+                        <option>All Categories</option>
+                        <option>Electronics</option>
+                        <option>Vehicles</option>
+                        <option>Property</option>
+                        <option>Jobs</option>
+                        <option>Services</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="location">Location:</label>
+                    <select id="location">
+                        <option>Any Location</option>
+                        <option>New York</option>
+                        <option>Los Angeles</option>
+                        <option>Chicago</option>
+                        <option>Miami</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort">
+                        <option>Newest First</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Most Popular</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price">Price Range:</label>
+                    <select id="price">
+                        <option>Any Price</option>
+                        <option>Under $50</option>
+                        <option>$50 - $200</option>
+                        <option>$200 - $500</option>
+                        <option>Over $500</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ads Grid Section -->
+    <section class="ads-section">
+        <div class="container">
+            <h2 class="section-title">Latest Ads</h2>
+            <div class="ads-grid">
+                <!-- Ad 1 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>📱</span>
+                        <div class="ad-badge">New</div>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">iPhone 13 Pro Max</h3>
+                        <p class="ad-description">Brand new, sealed box. 256GB storage. Sierra Blue color.</p>
+                        <div class="ad-meta">
+                            <span>Electronics</span>
+                            <span>New York</span>
+                        </div>
+                        <div class="ad-price">$1,099</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Contact Seller</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 2 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>🚗</span>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">Honda Civic 2020</h3>
+                        <p class="ad-description">Low mileage, excellent condition. One owner.</p>
+                        <div class="ad-meta">
+                            <span>Vehicles</span>
+                            <span>Chicago</span>
+                        </div>
+                        <div class="ad-price">$18,500</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Contact Seller</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 3 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>🏠</span>
+                        <div class="ad-badge">Featured</div>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">2-Bedroom Apartment</h3>
+                        <p class="ad-description">Modern apartment in downtown. Great amenities.</p>
+                        <div class="ad-meta">
+                            <span>Property</span>
+                            <span>Miami</span>
+                        </div>
+                        <div class="ad-price">$2,400/mo</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Contact Seller</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 4 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>💻</span>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">MacBook Pro 2021</h3>
+                        <p class="ad-description">14-inch, M1 Pro chip, 16GB RAM, 1TB SSD.</p>
+                        <div class="ad-meta">
+                            <span>Electronics</span>
+                            <span>Los Angeles</span>
+                        </div>
+                        <div class="ad-price">$2,299</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Contact Seller</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 5 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>👔</span>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">Marketing Manager</h3>
+                        <p class="ad-description">Full-time position at growing tech company.</p>
+                        <div class="ad-meta">
+                            <span>Jobs</span>
+                            <span>Remote</span>
+                        </div>
+                        <div class="ad-price">$85,000/yr</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Apply Now</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 6 -->
+                <div class="ad-card">
+                    <div class="ad-image">
+                        <span>🔧</span>
+                    </div>
+                    <div class="ad-content">
+                        <h3 class="ad-title">Home Repair Services</h3>
+                        <p class="ad-description">Professional plumbing, electrical, and general repair.</p>
+                        <div class="ad-meta">
+                            <span>Services</span>
+                            <span>New York</span>
+                        </div>
+                        <div class="ad-price">Starts at $50</div>
+                        <div class="ad-actions">
+                            <button class="btn btn-primary">Contact</button>
+                            <button class="btn btn-secondary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Ads Section -->
+    <section class="featured-ads">
+        <div class="container">
+            <h2 class="section-title">Featured Ads</h2>
+            <div class="featured-grid">
+                <!-- Featured Ad 1 -->
+                <div class="featured-ad">
+                    <div class="featured-image">
+                        <span>📺</span>
+                    </div>
+                    <div class="featured-content">
+                        <h3>Samsung 65" 4K Smart TV</h3>
+                        <p>Like new, includes wall mount and original remote.</p>
+                        <div class="ad-price">$750</div>
+                    </div>
+                </div>
+                
+                <!-- Featured Ad 2 -->
+                <div class="featured-ad">
+                    <div class="featured-image">
+                        <span>🚴</span>
+                    </div>
+                    <div class="featured-content">
+                        <h3>Mountain Bike - Specialized</h3>
+                        <p>Professional grade mountain bike, barely used.</p>
+                        <div class="ad-price">$1,200</div>
+                    </div>
+                </div>
+                
+                <!-- Featured Ad 3 -->
+                <div class="featured-ad">
+                    <div class="featured-image">
+                        <span>🎸</span>
+                    </div>
+                    <div class="featured-content">
+                        <h3>Fender Stratocaster Guitar</h3>
+                        <p>American made, excellent condition with hard case.</p>
+                        <div class="ad-price">$1,500</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AdSpace</h3>
+                    <p>Your one-stop destination for buying and selling products and services.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Browse Ads</a></li>
+                        <li><a href="#">Post an Ad</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Vehicles</a></li>
+                        <li><a href="#">Property</a></li>
+                        <li><a href="#">Jobs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: info@adspace.com</li>
+                        <li>Phone: (123) 456-7890</li>
+                        <li>Address: 123 Main St, City, State</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AdSpace. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
